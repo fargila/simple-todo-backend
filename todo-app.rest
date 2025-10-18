@@ -1,0 +1,50 @@
+### GET /
+GET http://localhost:4440
+
+### POST USER /auth/register
+POST  http://localhost:4440/auth/register
+Content-Type: application/json
+
+{
+    "username": "quagmire@gmail.com",
+    "password": "@Bestnumber-6969"
+}
+
+### POST USER /auth/login
+POST  http://localhost:4440/auth/login
+Content-Type: application/json
+
+{
+    "username": "quagmire@gmail.com",
+    "password": "@Bestnumber-6969"
+}
+
+### GET ALL TODOS /todos (PROTECTED)
+GET http://localhost:4440/todos
+Authorization: <user-registration-token>
+
+### PUT A NEW TODO /todos (PROTECTED)
+POST http://localhost:4440/todos
+Authorization: <user-registration-token>
+Content-Type: application/json
+
+{
+    "task": "Finish coding the projects"
+}
+
+### UPDATE A TODO /todos/:id (PROTECTED)
+PUT http://localhost:4440/todos/1
+Authorization: <user-registration-token>
+Content-Type: application/json
+
+{
+    "completed": 1
+}
+
+### DELETE A TODO /todos/:id (PROTECTED)
+DELETE http://localhost:4440/todos/1
+Authorization: <user-registration-token>
+
+{
+    "completed": 1
+}
